@@ -1,181 +1,57 @@
-org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:711)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:686)
-	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
-	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1068)
-	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1045)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:602)
-	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
-	at scala.collection.mutable.Growable.addAll(Growable.scala:61)
-	at scala.collection.mutable.Growable.addAll$(Growable.scala:57)
-	at scala.collection.mutable.ArrayBuilder.addAll(ArrayBuilder.scala:75)
-	at scala.collection.IterableOnceOps.toArray(IterableOnce.scala:1528)
-	at scala.collection.IterableOnceOps.toArray$(IterableOnce.scala:1521)
-	at org.apache.spark.InterruptibleIterator.toArray(InterruptibleIterator.scala:28)
-	at org.apache.spark.api.python.PythonRDD$.$anonfun$runJob$1(PythonRDD.scala:218)
-	at org.apache.spark.SparkContext.$anonfun$runJob$5(SparkContext.scala:2536)
-	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
-	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:206)
-	at org.apache.spark.scheduler.Task.run(Task.scala:147)
-	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:894)
-	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
-	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
-	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
-	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:897)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.io.IOException: Connection reset by peer
-	at java.base/sun.nio.ch.SocketDispatcher.write0(Native Method)
-	at java.base/sun.nio.ch.SocketDispatcher.write(SocketDispatcher.java:54)
-	at java.base/sun.nio.ch.IOUtil.writeFromNativeBuffer(IOUtil.java:132)
-	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:76)
-	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:53)
-	at java.base/sun.nio.ch.SocketChannelImpl.write(SocketChannelImpl.java:532)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderInputStream.writeAdditionalInputToPythonWorker(PythonRunner.scala:975)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderInputStream.read(PythonRunner.scala:879)
-	at java.base/java.io.BufferedInputStream.fill(BufferedInputStream.java:244)
-	at java.base/java.io.BufferedInputStream.read(BufferedInputStream.java:263)
-	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:381)
-	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1053)
-	... 22 more
-26/12/09 09:57:09 ERROR TaskSetManager: Task 0 in stage 0.0 failed 1 times; aborting job
 ============================================================
 1. CRÉATION DE RDD
 ============================================================
-Traceback (most recent call last):
-  File "C:\Users\mouad\Desktop\BDATA2\projet_factures\src\01_rdd.py", line 13, in <module>
-    entete = rdd_lignes.first()
-  File "C:\spark\spark-4.2.0-bin-hadoop3\python\pyspark\core\rdd.py", line 2747, in first
-    rs = self.take(1)
-  File "C:\spark\spark-4.2.0-bin-hadoop3\python\pyspark\core\rdd.py", line 2714, in take
-    res = self.context.runJob(self, takeUpToNumLeft, p)
-  File "C:\spark\spark-4.2.0-bin-hadoop3\python\pyspark\core\context.py", line 2571, in runJob
-    sock_info = self._jvm.PythonRDD.runJob(self._jsc.sc(), mappedRDD._jrdd, partitions)
-  File "C:\spark\spark-4.2.0-bin-hadoop3\python\lib\py4j-0.10.9.9-src.zip\py4j\java_gateway.py", line 1362, in __call__
-    return_value = get_return_value(
-        answer, self.gateway_client, self.target_id, self.name)
-  File "C:\spark\spark-4.2.0-bin-hadoop3\python\pyspark\errors\exceptions\captured.py", line 251, in deco
-    return f(*a, **kw)
-  File "C:\spark\spark-4.2.0-bin-hadoop3\python\lib\py4j-0.10.9.9-src.zip\py4j\protocol.py", line 327, in get_return_value
-    raise Py4JJavaError(
-        "An error occurred while calling {0}{1}{2}.\n".
-        format(target_id, ".", name), value)
-py4j.protocol.Py4JJavaError: An error occurred while calling z:org.apache.spark.api.python.PythonRDD.runJob.
-: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 1 times, most recent failure: Lost task 0.0 in stage 0.0 (TID 0) (DESKTOP-3VJN92V.mshome.net executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:711)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:686)
-	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
-	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1068)
-	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1045)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:602)
-	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
-	at scala.collection.mutable.Growable.addAll(Growable.scala:61)
-	at scala.collection.mutable.Growable.addAll$(Growable.scala:57)
-	at scala.collection.mutable.ArrayBuilder.addAll(ArrayBuilder.scala:75)
-	at scala.collection.IterableOnceOps.toArray(IterableOnce.scala:1528)
-	at scala.collection.IterableOnceOps.toArray$(IterableOnce.scala:1521)
-	at org.apache.spark.InterruptibleIterator.toArray(InterruptibleIterator.scala:28)
-	at org.apache.spark.api.python.PythonRDD$.$anonfun$runJob$1(PythonRDD.scala:218)
-	at org.apache.spark.SparkContext.$anonfun$runJob$5(SparkContext.scala:2536)
-	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
-	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:206)
-	at org.apache.spark.scheduler.Task.run(Task.scala:147)
-	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:894)
-	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
-	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
-	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
-	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:897)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.io.IOException: Connection reset by peer
-	at java.base/sun.nio.ch.SocketDispatcher.write0(Native Method)
-	at java.base/sun.nio.ch.SocketDispatcher.write(SocketDispatcher.java:54)
-	at java.base/sun.nio.ch.IOUtil.writeFromNativeBuffer(IOUtil.java:132)
-	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:76)
-	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:53)
-	at java.base/sun.nio.ch.SocketChannelImpl.write(SocketChannelImpl.java:532)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderInputStream.writeAdditionalInputToPythonWorker(PythonRunner.scala:975)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderInputStream.read(PythonRunner.scala:879)
-	at java.base/java.io.BufferedInputStream.fill(BufferedInputStream.java:244)
-	at java.base/java.io.BufferedInputStream.read(BufferedInputStream.java:263)
-	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:381)
-	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1053)
-	... 22 more
-Driver stacktrace:
-	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$3(DAGScheduler.scala:3318)
-	at scala.Option.getOrElse(Option.scala:201)
-	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:3318)
-	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:3310)
-	at scala.collection.immutable.List.foreach(List.scala:323)
-	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:3310)
-	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1363)
-	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1363)
-	at scala.Option.foreach(Option.scala:437)
-	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1363)
-	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3589)
-	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3517)
-	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3506)
-	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)
-	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:1063)
-	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2496)
-	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2517)
-	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2536)
-	at org.apache.spark.api.python.PythonRDD$.runJob(PythonRDD.scala:218)
-	at org.apache.spark.api.python.PythonRDD.runJob(PythonRDD.scala)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
-	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
-	at py4j.Gateway.invoke(Gateway.java:282)
-	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
-	at py4j.commands.CallCommand.execute(CallCommand.java:79)
-	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
-	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
-	at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:711)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:686)
-	at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:35)
-	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1068)
-	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1045)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:602)
-	at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
-	at scala.collection.mutable.Growable.addAll(Growable.scala:61)
-	at scala.collection.mutable.Growable.addAll$(Growable.scala:57)
-	at scala.collection.mutable.ArrayBuilder.addAll(ArrayBuilder.scala:75)
-	at scala.collection.IterableOnceOps.toArray(IterableOnce.scala:1528)
-	at scala.collection.IterableOnceOps.toArray$(IterableOnce.scala:1521)
-	at org.apache.spark.InterruptibleIterator.toArray(InterruptibleIterator.scala:28)
-	at org.apache.spark.api.python.PythonRDD$.$anonfun$runJob$1(PythonRDD.scala:218)
-	at org.apache.spark.SparkContext.$anonfun$runJob$5(SparkContext.scala:2536)
-	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
-	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:206)
-	at org.apache.spark.scheduler.Task.run(Task.scala:147)
-	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:894)
-	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
-	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
-	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
-	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:897)
-	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	... 1 more
-Caused by: java.io.IOException: Connection reset by peer
-	at java.base/sun.nio.ch.SocketDispatcher.write0(Native Method)
-	at java.base/sun.nio.ch.SocketDispatcher.write(SocketDispatcher.java:54)
-	at java.base/sun.nio.ch.IOUtil.writeFromNativeBuffer(IOUtil.java:132)
-	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:76)
-	at java.base/sun.nio.ch.IOUtil.write(IOUtil.java:53)
-	at java.base/sun.nio.ch.SocketChannelImpl.write(SocketChannelImpl.java:532)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderInputStream.writeAdditionalInputToPythonWorker(PythonRunner.scala:975)
-	at org.apache.spark.api.python.BasePythonRunner$ReaderInputStream.read(PythonRunner.scala:879)
-	at java.base/java.io.BufferedInputStream.fill(BufferedInputStream.java:244)
-	at java.base/java.io.BufferedInputStream.read(BufferedInputStream.java:263)
-	at java.base/java.io.DataInputStream.readInt(DataInputStream.java:381)
-	at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:1053)
-	... 22 more
-Raison�: L'op�ration tent�e n'est pas prise en charge.
-Raison�: Il n'existe aucune instance en cours de cette t�che.
+Événements (textFile)   : 23958
+Nombre de partitions    : 4
+Taille des partitions   : [6188, 5983, 5892, 5895]
+Factures (JDBC -> RDD)  : 5000
+
+============================================================
+2. TRANSFORMATIONS ET ACTIONS
+============================================================
+countByKey (statut actuel) : {'ARCHIVEE': 4151, 'PAYEE': 35, 'RECUE': 52, 'REJETEE': 682, 'VALIDEE_N1': 41, 'VALIDEE_N2': 9, 'VERIFIEE': 30}
+Statuts dans l'ordre du circuit :
+  1. RECUE       → 52
+  2. VERIFIEE    → 30
+  3. VALIDEE_N1  → 41
+  4. VALIDEE_N2  → 9
+  5. PAYEE       → 35
+  6. ARCHIVEE    → 4151
+  9. REJETEE     → 682
+count=5000  sum=40,669,649.68  mean=8,133.93  max=136,339.58  min=163.43
+filter : 1186 factures > 10 000 MAD (validation DAF requise)
+top(3) montants : [136339.58, 132769.75, 131853.05]
+reduce (total)  : 40,669,649.68
+distinct : 5000 factures avec historique ; subtract : 4318 jamais rejetées
+
+============================================================
+3. OPÉRATIONS SUR LES PAIRES (key-value)
+============================================================
+Top 5 fournisseurs (montant TTC) :
+  fournisseur   9 → 1,187,816.58 MAD
+  fournisseur  44 → 1,020,238.55 MAD
+  fournisseur  41 → 988,074.32 MAD
+  fournisseur  49 → 977,434.09 MAD
+  fournisseur  35 → 961,311.27 MAD
+mapValues (moyenne TTC par service) : [('Achats', 7954.17), ('Informatique', 8106.04), ('Marketing', 8408.83), ('Production', 8248.86), ('RH', 7934.3)]
+groupByKey (parcours de 3 factures) :
+  facture 1 : RECUE → VERIFIEE → VALIDEE_N1 → PAYEE → ARCHIVEE
+  facture 2 : RECUE → VERIFIEE → VALIDEE_N1 → PAYEE → ARCHIVEE
+  facture 3 : RECUE → VERIFIEE → VALIDEE_N1 → VALIDEE_N2 → PAYEE → ARCHIVEE
+Top 5 acteurs (nombre d'actions) : [(14, 2129), (16, 2084), (17, 2081), (15, 2078), (3, 1742)]
+
+============================================================
+4. LINEAGE / DAG (Support2 p.56)
+============================================================
+(1) PythonRDD[88] at RDD at PythonRDD.scala:59 []
+ |  MapPartitionsRDD[59] at mapPartitions at PythonRDD.scala:197 []
+ |  ShuffledRDD[58] at partitionBy at NativeMethodAccessorImpl.java:0 []
+ +-(1) PairwiseRDD[57] at reduceByKey at C:\Users\mouad\Desktop\BDATA2\projet_factures\src\01_rdd.py:60 []
+    |  PythonRDD[56] at reduceByKey at C:\Users\mouad\Desktop\BDATA2\projet_factures\src\01_rdd.py:60 []
+    |  MapPartitionsRDD[9] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  MapPartitionsRDD[8] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  SQLExecutionRDD[7] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  MapPartitionsRDD[6] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  JDBCRDD[5] at javaToPython at NativeMethodAccessorImpl.java:0 []
+
+Session Spark arrêtée.

@@ -52,3 +52,7 @@ CREATE TABLE paiement (
     mode_paiement VARCHAR(20),
     FOREIGN KEY (id_facture) REFERENCES facture(id_facture)
 );
+
+-- Tables nettoyées (remplies par src/02_dataframes.py, mode overwrite + truncate)
+CREATE TABLE facture_propre    LIKE facture;
+CREATE TABLE historique_propre LIKE historique_statut;

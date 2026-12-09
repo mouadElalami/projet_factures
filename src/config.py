@@ -34,12 +34,16 @@ DATA = os.path.join(RACINE, "data")
 TABLES = ["fournisseur", "acteur", "facture", "historique_statut", "paiement"]
 
 
-def creer_session(app_name, master="local[1]"):
-    # local[1] + faulthandler : configuration du TP3 (Ex6) / TP5, stable sous Windows
+def creer_session(app_name, master="local[1,4]"):
+    # local[1] + faulthandler : configuration du TP3 (Ex6) / TP5.
+    # « ,4 » = jusqu'à 4 tentatives par tâche (reprise des tâches, Support2 p.56) :
+    # sous Windows le worker Python s'arrête parfois au démarrage (Connection reset).
     from pyspark.sql import SparkSession
     spark = (SparkSession.builder
              .appName(app_name)
              .master(master)
+             .config("spark.pyspark.python", sys.executable)          # même Python driver/workers
+             .config("spark.pyspark.driver.python", sys.executable)
              .config("spark.python.worker.faulthandler.enabled", "true")
              .config("spark.driver.extraClassPath", JAR)
              .config("spark.sql.shuffle.partitions", "8")
