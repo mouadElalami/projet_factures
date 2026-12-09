@@ -1,0 +1,64 @@
+Graphe : 17 sommets, 53 arêtes, 18753 transmissions
+
+=== Degrés (factures reçues / transmises) ===
+  Mehdi Benjelloun (TRESORIER)                  in= 2144  out= 2132
+  Kenza Hajji (ARCHIVISTE)                      in= 2108  out=    0
+  Leila Naciri (ARCHIVISTE)                     in= 2010  out=    0
+  Youssef Benjelloun (TRESORIER)                in= 1999  out= 1986
+  Imane Mansouri (COMPTABLE)                    in= 1292  out= 1190
+  Sara Naciri (COMPTABLE)                       in= 1263  out= 1151
+  Mehdi Berrada (COMPTABLE)                     in= 1206  out= 1091
+  Yassine Idrissi (COMPTABLE)                   in= 1193  out= 1079
+  Nadia Bennani (DAF)                           in= 1027  out= 1014
+  Youssef Bennani (CHEF_SERVICE)                in=  946  out=  865
+  Reda Chraibi (CHEF_SERVICE)                   in=  912  out=  842
+  Meryem Berrada (CHEF_SERVICE)                 in=  908  out=  841
+  Kenza Zniber (CHEF_SERVICE)                   in=  893  out=  821
+  Sara Idrissi (CHEF_SERVICE)                   in=  852  out=  787
+  Meryem Fassi (RECEPTION)                      in=    0  out= 1634
+  Hamza Lahlou (RECEPTION)                      in=    0  out= 1646
+  Yassine Chraibi (RECEPTION)                   in=    0  out= 1674
+
+=== Triplets : transmissions les plus lentes (délai moyen, >= 30 factures) ===
+  Imane Mansouri (COMPTABLE)          -> Kenza Zniber (CHEF_SERVICE)           257 factures,   9.3 j
+  Yassine Idrissi (COMPTABLE)         -> Kenza Zniber (CHEF_SERVICE)           205 factures,   9.2 j
+  Sara Naciri (COMPTABLE)             -> Kenza Zniber (CHEF_SERVICE)           216 factures,   9.1 j
+  Sara Idrissi (CHEF_SERVICE)         -> Nadia Bennani (DAF)                   189 factures,   8.4 j
+  Mehdi Berrada (COMPTABLE)           -> Kenza Zniber (CHEF_SERVICE)           215 factures,   8.3 j
+  Kenza Zniber (CHEF_SERVICE)         -> Nadia Bennani (DAF)                   200 factures,   8.0 j
+  Meryem Berrada (CHEF_SERVICE)       -> Nadia Bennani (DAF)                   221 factures,   7.5 j
+  Youssef Bennani (CHEF_SERVICE)      -> Nadia Bennani (DAF)                   210 factures,   7.0 j
+
+=== Goulots : délai moyen de traitement par acteur (arêtes entrantes) ===
+  Kenza Zniber (CHEF_SERVICE)                    8.98 j
+  Nadia Bennani (DAF)                            7.55 j
+  Mehdi Benjelloun (TRESORIER)                   6.25 j
+  Youssef Benjelloun (TRESORIER)                 5.94 j
+  Kenza Hajji (ARCHIVISTE)                       5.10 j
+
+=== PageRank (15 itérations, somme = 1.000) ===
+  Kenza Hajji (ARCHIVISTE)                      0.1288
+  Mehdi Benjelloun (TRESORIER)                  0.1270
+  Leila Naciri (ARCHIVISTE)                     0.1238
+  Youssef Benjelloun (TRESORIER)                0.1197
+  Nadia Bennani (DAF)                           0.0691
+  Youssef Bennani (CHEF_SERVICE)                0.0465
+  Reda Chraibi (CHEF_SERVICE)                   0.0456
+  Meryem Berrada (CHEF_SERVICE)                 0.0455
+  Kenza Zniber (CHEF_SERVICE)                   0.0451
+  Sara Idrissi (CHEF_SERVICE)                   0.0440
+  Imane Mansouri (COMPTABLE)                    0.0357
+  Sara Naciri (COMPTABLE)                       0.0354
+  Mehdi Berrada (COMPTABLE)                     0.0348
+  Yassine Idrissi (COMPTABLE)                   0.0346
+  Hamza Lahlou (RECEPTION)                      0.0215
+  Yassine Chraibi (RECEPTION)                   0.0215
+  Meryem Fassi (RECEPTION)                      0.0215
+
+=== Lineage du RDD de PageRank (extrait) ===
+(1) PythonRDD[277] at RDD at PythonRDD.scala:59 [Disk Memory Serialized 1x Replicated]
+ |       CachedPartitions: 1; MemorySize: 306.0 B; DiskSize: 0.0 B
+ |  LocalCheckpointRDD[279] at count at C:\Users\mouad\Desktop\BDATA2\projet_factures\src\06_graphe_rdd.py:108 [Disk Memory Serialized 1x Replicated]
+
+Tables 'graphe_acteurs' et 'graphe_aretes' écrites dans MySQL
+Session Spark arrêtée.
