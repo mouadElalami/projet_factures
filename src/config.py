@@ -5,6 +5,7 @@ import sys
 # --- Environnement (TP1 / TP2) ---
 os.environ['PYSPARK_PYTHON'] = sys.executable
 os.environ['PYSPARK_DRIVER_PYTHON'] = sys.executable
+sys.stdout.reconfigure(encoding="utf-8")   # accents corrects dans la console Windows
 
 # Spark 4.2 exige Java 17+ : on force le JDK 17 s'il est présent
 JDK17 = r"C:\Program Files\Eclipse Adoptium\jdk-17.0.19.10-hotspot"
@@ -33,11 +34,13 @@ DATA = os.path.join(RACINE, "data")
 TABLES = ["fournisseur", "acteur", "facture", "historique_statut", "paiement"]
 
 
-def creer_session(app_name, master="local[*]"):
+def creer_session(app_name, master="local[1]"):
+    # local[1] + faulthandler : configuration du TP3 (Ex6) / TP5, stable sous Windows
     from pyspark.sql import SparkSession
     spark = (SparkSession.builder
              .appName(app_name)
              .master(master)
+             .config("spark.python.worker.faulthandler.enabled", "true")
              .config("spark.driver.extraClassPath", JAR)
              .config("spark.sql.shuffle.partitions", "8")
              .getOrCreate())
