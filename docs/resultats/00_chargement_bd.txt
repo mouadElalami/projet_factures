@@ -1,0 +1,5 @@
+fournisseur        :     50 lignes CSV ->     50 lignes dans MySQL
+acteur             :     17 lignes CSV ->     17 lignes dans MySQL
+facture            :   5000 lignes CSV ->   5000 lignes dans MySQL
+historique_statut  :  23871 lignes CSV ->  23871 lignes dans MySQL
+paiement           :   4143 lignes CSV ->   4143 lignes dans MySQL

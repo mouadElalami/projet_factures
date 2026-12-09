@@ -1,44 +1,44 @@
 ============================================================
 1. CRÉATION DE RDD
 ============================================================
-Événements (textFile)   : 23958
+Événements (textFile)   : 23871
 Nombre de partitions    : 4
-Taille des partitions   : [6188, 5983, 5892, 5895]
+Taille des partitions   : [6165, 5962, 5872, 5872]
 Factures (JDBC -> RDD)  : 5000
 
 ============================================================
 2. TRANSFORMATIONS ET ACTIONS
 ============================================================
-countByKey (statut actuel) : {'ARCHIVEE': 4151, 'PAYEE': 35, 'RECUE': 52, 'REJETEE': 682, 'VALIDEE_N1': 41, 'VALIDEE_N2': 9, 'VERIFIEE': 30}
+countByKey (statut actuel) : {'ARCHIVEE': 4118, 'PAYEE': 25, 'RECUE': 46, 'REJETEE': 732, 'VALIDEE_N1': 36, 'VALIDEE_N2': 13, 'VERIFIEE': 30}
 Statuts dans l'ordre du circuit :
-  1. RECUE       → 52
+  1. RECUE       → 46
   2. VERIFIEE    → 30
-  3. VALIDEE_N1  → 41
-  4. VALIDEE_N2  → 9
-  5. PAYEE       → 35
-  6. ARCHIVEE    → 4151
-  9. REJETEE     → 682
-count=5000  sum=40,669,649.68  mean=8,133.93  max=136,339.58  min=163.43
-filter : 1186 factures > 10 000 MAD (validation DAF requise)
-top(3) montants : [136339.58, 132769.75, 131853.05]
-reduce (total)  : 40,669,649.68
-distinct : 5000 factures avec historique ; subtract : 4318 jamais rejetées
+  3. VALIDEE_N1  → 36
+  4. VALIDEE_N2  → 13
+  5. PAYEE       → 25
+  6. ARCHIVEE    → 4118
+  9. REJETEE     → 732
+count=5000  sum=40,990,908.89  mean=8,198.18  max=280,143.35  min=67.64
+filter : 1212 factures > 10 000 MAD (validation DAF requise)
+top(3) montants : [280143.35, 187416.32, 165509.88]
+reduce (total)  : 40,990,908.89
+distinct : 5000 factures avec historique ; subtract : 4268 jamais rejetées
 
 ============================================================
 3. OPÉRATIONS SUR LES PAIRES (key-value)
 ============================================================
 Top 5 fournisseurs (montant TTC) :
-  fournisseur   9 → 1,187,816.58 MAD
-  fournisseur  44 → 1,020,238.55 MAD
-  fournisseur  41 → 988,074.32 MAD
-  fournisseur  49 → 977,434.09 MAD
-  fournisseur  35 → 961,311.27 MAD
-mapValues (moyenne TTC par service) : [('Achats', 7954.17), ('Informatique', 8106.04), ('Marketing', 8408.83), ('Production', 8248.86), ('RH', 7934.3)]
+  fournisseur  39 → 1,220,214.09 MAD
+  fournisseur  31 → 1,200,554.68 MAD
+  fournisseur   9 → 1,076,544.47 MAD
+  fournisseur  25 → 1,047,346.61 MAD
+  fournisseur  35 → 1,032,611.49 MAD
+mapValues (moyenne TTC par service) : [('Achats', 8227.66), ('Informatique', 8173.53), ('Marketing', 8122.29), ('Production', 8129.49), ('RH', 8338.26)]
 groupByKey (parcours de 3 factures) :
   facture 1 : RECUE → VERIFIEE → VALIDEE_N1 → PAYEE → ARCHIVEE
   facture 2 : RECUE → VERIFIEE → VALIDEE_N1 → PAYEE → ARCHIVEE
-  facture 3 : RECUE → VERIFIEE → VALIDEE_N1 → VALIDEE_N2 → PAYEE → ARCHIVEE
-Top 5 acteurs (nombre d'actions) : [(14, 2129), (16, 2084), (17, 2081), (15, 2078), (3, 1742)]
+  facture 3 : RECUE → VERIFIEE → VALIDEE_N1 → PAYEE → ARCHIVEE
+Top 5 acteurs (nombre d'actions) : [(15, 2154), (17, 2115), (16, 2020), (14, 2015), (2, 1700)]
 
 ============================================================
 4. LINEAGE / DAG (Support2 p.56)

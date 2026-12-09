@@ -17,32 +17,32 @@ root
 ============================================================
 F3 - NETTOYAGE (valeurs NULL, doublons)
 ============================================================
-montant_ht NULL : 36
+montant_ht NULL : 54
 montant_ht NULL après correction : 0
-Événements : 23958 -> 23839 après déduplication (contrôle dropDuplicates : 23839)
+Événements : 23871 -> 23753 après déduplication (contrôle dropDuplicates : 23753)
 ============================================================
 F4 - DÉLAIS DE TRAITEMENT PAR ÉTAPE (Window lag)
 ============================================================
 +----------+----+-------------+-----------+
 |    statut|  nb|delai_moyen_j|delai_max_j|
 +----------+----+-------------+-----------+
-|VALIDEE_N2| 979|         7.75|       48.6|
-|     PAYEE|4186|         6.18|       49.9|
-|  ARCHIVEE|4151|         4.95|       52.0|
-|VALIDEE_N1|4236|         4.28|       48.9|
-|   REJETEE| 682|         3.12|       30.9|
-|  VERIFIEE|4605|         2.17|       16.1|
+|VALIDEE_N2|1027|         7.55|       44.9|
+|     PAYEE|4143|          6.1|       47.5|
+|  ARCHIVEE|4118|         5.05|       45.0|
+|VALIDEE_N1|4192|         4.26|       57.2|
+|   REJETEE| 732|         3.05|       36.7|
+|  VERIFIEE|4541|         2.19|       17.8|
 +----------+----+-------------+-----------+
 
 Délai moyen par acteur (jours) – les 5 plus lents :
 +---------+----------+-------+------------+--------------------+-------------+----------+
 |id_acteur|       nom| prenom|        role|             service|delai_moyen_j|nb_actions|
 +---------+----------+-------+------------+--------------------+-------------+----------+
-|       11|    Zniber|  Kenza|CHEF_SERVICE|          Production|         8.84|       916|
-|       13|   Bennani|  Nadia|DAF         |Direction financière|         7.75|       979|
-|       15|Benjelloun|  Mehdi|TRESORIER   |          Trésorerie|         6.31|      2066|
-|       14|Benjelloun|Youssef|TRESORIER   |          Trésorerie|         6.06|      2120|
-|       17|     Hajji|  Kenza|ARCHIVISTE  |            Archives|         5.02|      2072|
+|       11|    Zniber|  Kenza|CHEF_SERVICE|          Production|         8.98|       893|
+|       13|   Bennani|  Nadia|DAF         |Direction financière|         7.55|      1027|
+|       15|Benjelloun|  Mehdi|TRESORIER   |          Trésorerie|         6.25|      2144|
+|       14|Benjelloun|Youssef|TRESORIER   |          Trésorerie|         5.94|      1999|
+|       17|     Hajji|  Kenza|ARCHIVISTE  |            Archives|          5.1|      2108|
 +---------+----------+-------+------------+--------------------+-------------+----------+
 only showing top 5 rows
 +---------+-----+-----+
@@ -57,42 +57,39 @@ F5 - FACTURES EN RETARD
 +--------------------------+----+-----------+
 |situation                 |nb  |montant_ttc|
 +--------------------------+----+-----------+
-|Payée à temps             |3942|30112107.75|
-|Rejetée                   |682 |5750186.41 |
-|Payée en retard           |244 |3481542.38 |
-|En cours (dans les délais)|125 |1194325.77 |
-|En retard (non payée)     |7   |131487.37  |
+|Payée à temps             |3925|31292967.28|
+|Rejetée                   |732 |5361792.75 |
+|Payée en retard           |218 |2965521.01 |
+|En cours (dans les délais)|123 |1321187.87 |
+|En retard (non payée)     |2   |49439.98   |
 +--------------------------+----+-----------+
 
 Factures non payées les plus en retard :
 +--------------+---------------------+-------------+-------------+------------+-----------+
 |numero_facture|raison_sociale       |statut_actuel|date_echeance|jours_retard|montant_ttc|
 +--------------+---------------------+-------------+-------------+------------+-----------+
-|FAC-2026-04577|MAIN-Sqalli SARL 10  |VERIFIEE     |2026-11-12   |19          |4661.57    |
-|FAC-2026-00648|ÉNER-Alami SARL 8    |VALIDEE_N2   |2026-11-20   |11          |31382.89   |
-|FAC-2026-03846|INFO-Idrissi SARL 5  |VALIDEE_N1   |2026-11-25   |6           |3195.35    |
-|FAC-2026-02046|TÉLÉ-Ouazzani SARL 30|VALIDEE_N1   |2026-11-26   |5           |51210.79   |
-|FAC-2026-00208|ÉNER-Bouzid SARL 39  |VALIDEE_N1   |2026-11-27   |4           |15838.12   |
+|FAC-2026-02271|TÉLÉ-Ouazzani SARL 30|VALIDEE_N2   |2026-11-15   |16          |21038.58   |
+|FAC-2026-04603|TÉLÉ-Amrani SARL 25  |VALIDEE_N2   |2026-11-24   |7           |28401.40   |
 +--------------+---------------------+-------------+-------------+------------+-----------+
-only showing top 5 rows
+
 ============================================================
 F8 - TABLEAU CROISÉ statut x mois de réception (pivot), année 2026
 ============================================================
 +----+--------+-----+-----+-------+----------+----------+--------+
 |mois|ARCHIVEE|PAYEE|RECUE|REJETEE|VALIDEE_N1|VALIDEE_N2|VERIFIEE|
 +----+--------+-----+-----+-------+----------+----------+--------+
-|   1|     193|    0|    0|     25|         0|         0|       0|
-|   2|     164|    0|    0|     22|         0|         0|       0|
-|   3|     191|    0|    0|     37|         0|         0|       0|
-|   4|     189|    0|    0|     29|         0|         0|       0|
-|   5|     178|    0|    0|     27|         0|         0|       0|
-|   6|     180|    0|    0|     22|         0|         0|       0|
-|   7|     188|    0|    0|     34|         0|         0|       0|
-|   8|     204|    0|    0|     40|         0|         0|       0|
-|   9|     189|    0|    0|     22|         0|         0|       0|
-|  10|     185|    7|    0|     46|         0|         1|       1|
-|  11|      71|   28|   13|     19|        41|         8|      29|
-|  12|       0|    0|   39|      0|         0|         0|       0|
+|   1|     188|    0|    0|     31|         0|         0|       0|
+|   2|     151|    0|    0|     42|         0|         0|       0|
+|   3|     185|    0|    0|     30|         0|         0|       0|
+|   4|     165|    0|    0|     27|         0|         0|       0|
+|   5|     213|    0|    0|     28|         0|         0|       0|
+|   6|     172|    0|    0|     29|         0|         0|       0|
+|   7|     178|    0|    0|     33|         0|         0|       0|
+|   8|     176|    0|    0|     28|         0|         0|       0|
+|   9|     187|    0|    0|     20|         0|         0|       0|
+|  10|     204|    4|    0|     40|         0|         3|       1|
+|  11|      72|   21|   26|     32|        36|        10|      29|
+|  12|       0|    0|   20|      0|         0|         0|       0|
 +----+--------+-----+-----+-------+----------+----------+--------+
 
 ============================================================
@@ -101,16 +98,16 @@ Classement des factures par montant dans chaque service (rank) + UDF
 +------------+----+--------------+-----------+-------------+
 |service     |rang|numero_facture|montant_ttc|tranche      |
 +------------+----+--------------+-----------+-------------+
-|Achats      |1   |FAC-2025-01086|136339.58  |Grosse (>10k)|
-|Achats      |2   |FAC-2025-03030|127924.52  |Grosse (>10k)|
-|Informatique|1   |FAC-2025-02956|94781.26   |Grosse (>10k)|
-|Informatique|2   |FAC-2025-01758|80632.76   |Grosse (>10k)|
-|Marketing   |1   |FAC-2025-01740|71901.94   |Grosse (>10k)|
-|Marketing   |2   |FAC-2025-03296|68820.44   |Grosse (>10k)|
-|Production  |1   |FAC-2025-03308|132769.75  |Grosse (>10k)|
-|Production  |2   |FAC-2025-04284|131853.05  |Grosse (>10k)|
-|RH          |1   |FAC-2025-00386|94014.57   |Grosse (>10k)|
-|RH          |2   |FAC-2025-01708|82210.49   |Grosse (>10k)|
+|Achats      |1   |FAC-2025-02869|280143.35  |Grosse (>10k)|
+|Achats      |2   |FAC-2026-04642|85645.24   |Grosse (>10k)|
+|Informatique|1   |FAC-2026-00034|151004.06  |Grosse (>10k)|
+|Informatique|2   |FAC-2026-00773|141396.76  |Grosse (>10k)|
+|Marketing   |1   |FAC-2026-00530|101897.26  |Grosse (>10k)|
+|Marketing   |2   |FAC-2025-02783|85193.68   |Grosse (>10k)|
+|Production  |1   |FAC-2026-04653|165509.88  |Grosse (>10k)|
+|Production  |2   |FAC-2026-04507|162723.84  |Grosse (>10k)|
+|RH          |1   |FAC-2026-02736|187416.32  |Grosse (>10k)|
+|RH          |2   |FAC-2025-03987|85580.89   |Grosse (>10k)|
 +------------+----+--------------+-----------+-------------+
 
 Tables 'facture_propre' et 'historique_propre' écrites dans MySQL

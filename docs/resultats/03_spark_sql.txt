@@ -1,0 +1,92 @@
+Vues : ['acteur', 'facture_propre', 'fournisseur', 'fournisseur_sql', 'historique_propre', 'paiement']
+Factures > 10 000 MAD (requête JDBC) : 1212
+
+=== F5 - Factures en retard (non payées) ===
++--------------+---------------------+-------------+-------------+------------+-----------+
+|numero_facture|raison_sociale       |statut_actuel|date_echeance|jours_retard|montant_ttc|
++--------------+---------------------+-------------+-------------+------------+-----------+
+|FAC-2026-02271|TÉLÉ-Ouazzani SARL 30|VALIDEE_N2   |2026-11-15   |16          |21038.58   |
+|FAC-2026-04603|TÉLÉ-Amrani SARL 25  |VALIDEE_N2   |2026-11-24   |7           |28401.40   |
++--------------+---------------------+-------------+-------------+------------+-----------+
+
+=== F6 - Montant en attente par rôle ===
++------------+-----------+------------------+-------------+-------------+
+|role_attendu|nb_factures|montant_en_attente|attente_moy_j|attente_max_j|
++------------+-----------+------------------+-------------+-------------+
+|   TRESORIER|         40|         484546.70|          5.8|           25|
+|         DAF|          9|         328129.12|          5.3|           13|
+|CHEF_SERVICE|         30|         291930.60|          6.0|           33|
+|   COMPTABLE|         46|         266021.43|          0.7|            4|
+|  ARCHIVISTE|         25|         143799.43|          6.2|           45|
++------------+-----------+------------------+-------------+-------------+
+
+=== F6 - Validation N1 : attente par chef de service ===
++---------+---------------+------------+-----------+------------------+-------------+
+|id_acteur|validateur     |service     |nb_factures|montant_en_attente|attente_moy_j|
++---------+---------------+------------+-----------+------------------+-------------+
+|11       |Kenza Zniber   |Production  |13         |118615.07         |8.9          |
+|12       |Reda Chraibi   |Marketing   |6          |81389.91          |3.7          |
+|9        |Sara Idrissi   |Achats      |4          |34124.68          |1.0          |
+|10       |Meryem Berrada |RH          |5          |32076.95          |5.2          |
+|8        |Youssef Bennani|Informatique|2          |25723.99          |6.5          |
++---------+---------------+------------+-----------+------------------+-------------+
+
+=== F7 - KPI fournisseurs (top 10 par montant) ===
++--------------+---------------------+------------+-----------+-------------+--------------+---------------+--------------------+------------+-----------------+
+|id_fournisseur|raison_sociale       |secteur     |nb_factures|montant_total|taux_rejet_pct|taux_retard_pct|ecart_moy_echeance_j|rang_montant|rang_dans_secteur|
++--------------+---------------------+------------+-----------+-------------+--------------+---------------+--------------------+------------+-----------------+
+|39            |ÉNER-Bouzid SARL 39  |Énergie     |113        |1220214.09   |1.8           |8.8            |-11.1               |1           |1                |
+|31            |NETT-Idrissi SARL 31 |Nettoyage   |115        |1200554.68   |33.9          |11.3           |-9.1                |2           |1                |
+|9             |TÉLÉ-Sqalli SARL 9   |Télécom     |117        |1076544.47   |10.3          |12.0           |-8.4                |3           |1                |
+|25            |TÉLÉ-Amrani SARL 25  |Télécom     |120        |1047346.61   |10.0          |11.7           |-10.9               |4           |2                |
+|35            |ÉNER-Mansouri SARL 35|Énergie     |103        |1032611.49   |23.3          |11.7           |-9.7                |5           |2                |
+|18            |CONS-Berrada SARL 18 |Conseil     |111        |1027493.12   |1.8           |0.9            |-24.2               |6           |1                |
+|5             |INFO-Idrissi SARL 5  |Informatique|105        |1000892.38   |4.8           |13.3           |-10.4               |7           |1                |
+|38            |TRAN-Naciri SARL 38  |Transport   |112        |994827.14    |1.8           |0.0            |-40.2               |8           |1                |
+|48            |TRAN-Amrani SARL 48  |Transport   |99         |984246.74    |18.2          |0.0            |-40.1               |9           |2                |
+|11            |TÉLÉ-Tazi SARL 11    |Télécom     |108        |970813.62    |38.9          |3.7            |-23.3               |10          |3                |
++--------------+---------------------+------------+-----------+-------------+--------------+---------------+--------------------+------------+-----------------+
+
+=== F7 - Fournisseurs à risque (taux de rejet > 15 %) ===
++---------------------+------------+-----------+--------------+
+|raison_sociale       |secteur     |nb_factures|taux_rejet_pct|
++---------------------+------------+-----------+--------------+
+|ÉNER-Rami SARL 29    |Énergie     |82         |41.5          |
+|ÉNER-Tahiri SARL 14  |Énergie     |99         |39.4          |
+|TÉLÉ-Tazi SARL 11    |Télécom     |108        |38.9          |
+|FOUR-Filali SARL 3   |Fournitures |107        |38.3          |
+|ÉNER-Bennani SARL 12 |Énergie     |74         |37.8          |
+|FOUR-Fassi SARL 32   |Fournitures |96         |35.4          |
+|MAIN-Bennani SARL 24 |Maintenance |100        |35.0          |
+|NETT-Idrissi SARL 31 |Nettoyage   |115        |33.9          |
+|FOUR-Filali SARL 36  |Fournitures |97         |27.8          |
+|MAIN-Lahlou SARL 2   |Maintenance |97         |26.8          |
+|FOUR-Rami SARL 4     |Fournitures |117        |24.8          |
+|ÉNER-Mansouri SARL 35|Énergie     |103        |23.3          |
+|INFO-Tazi SARL 43    |Informatique|104        |20.2          |
+|FOUR-Tahiri SARL 40  |Fournitures |92         |19.6          |
+|TÉLÉ-Tahiri SARL 27  |Télécom     |93         |19.4          |
+|TRAN-Amrani SARL 48  |Transport   |99         |18.2          |
+|TÉLÉ-Saidi SARL 33   |Télécom     |100        |17.0          |
++---------------------+------------+-----------+--------------+
+
+=== Synthèse mensuelle 2026 (montant reçu / payé) ===
++----+---------+------------+------------+
+|mois|nb_recues|montant_recu|montant_paye|
++----+---------+------------+------------+
+|   1|      219|  1890436.13|  1720035.99|
+|   2|      193|  1548949.73|  1409325.29|
+|   3|      215|  1639154.11|  1372854.01|
+|   4|      192|  1506212.09|  1233046.12|
+|   5|      241|  2049607.95|  1544109.90|
+|   6|      201|  1476329.66|  1668082.21|
+|   7|      211|  1758346.82|  1433520.70|
+|   8|      204|  1666113.06|  1672760.25|
+|   9|      207|  1458952.61|  1317640.93|
+|  10|      252|  2047144.98|  1401280.88|
+|  11|      226|  1978366.31|  1453890.99|
+|  12|       20|   109843.03|    16376.23|
++----+---------+------------+------------+
+
+Tables 'kpi_fournisseur', 'kpi_goulots_validation', 'kpi_synthese_mensuelle' écrites dans MySQL
+Session Spark arrêtée.

@@ -97,6 +97,7 @@ for fid in range(1, N_FACTURES + 1):
     emission = DEBUT + timedelta(days=random.randint(0, jours))
     reception_dt = datetime.combine(emission, datetime.min.time()) + timedelta(
         days=random.randint(1, 10), hours=random.randint(8, 17))
+    reception_dt = min(reception_dt, AUJOURDHUI - timedelta(hours=random.randint(1, 20)))
     echeance = emission + timedelta(days=f[4])
     ht = round(random.lognormvariate(8.3, 1.0), 2)        # médiane ~ 4 000 MAD
     tva = 0.20 if f[3] != "Transport" else 0.14
