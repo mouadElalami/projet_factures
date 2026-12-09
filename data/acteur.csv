@@ -1,0 +1,18 @@
+id_acteur,nom,prenom,role,service
+1,Lahlou,Hamza,RECEPTION,Courrier
+2,Chraibi,Yassine,RECEPTION,Courrier
+3,Fassi,Meryem,RECEPTION,Courrier
+4,Berrada,Mehdi,COMPTABLE,Comptabilité
+5,Naciri,Sara,COMPTABLE,Comptabilité
+6,Idrissi,Yassine,COMPTABLE,Comptabilité
+7,Mansouri,Imane,COMPTABLE,Comptabilité
+8,Bennani,Youssef,CHEF_SERVICE,Informatique
+9,Idrissi,Sara,CHEF_SERVICE,Achats
+10,Berrada,Meryem,CHEF_SERVICE,RH
+11,Zniber,Kenza,CHEF_SERVICE,Production
+12,Chraibi,Reda,CHEF_SERVICE,Marketing
+13,Bennani,Nadia,DAF,Direction financière
+14,Benjelloun,Youssef,TRESORIER,Trésorerie
+15,Benjelloun,Mehdi,TRESORIER,Trésorerie
+16,Naciri,Leila,ARCHIVISTE,Archives
+17,Hajji,Kenza,ARCHIVISTE,Archives
