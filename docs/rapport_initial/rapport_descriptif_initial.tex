@@ -1,0 +1,525 @@
+% Rapport descriptif initial - Gestion de la circulation des factures
+% Fichier associé : logo_emsi.png (même dossier)
+% Compilation : pdflatex (2 passes, pour la table des matières et le nombre de pages)
+\documentclass[11pt,a4paper]{report}
+
+% ---------- Encodage et langue ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{microtype}
+
+% ---------- Mise en page ----------
+\usepackage[a4paper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{enumitem}
+
+% ---------- Tableaux et figures ----------
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel,positioning,arrows.meta}
+
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Informations à compléter ----------
+\newcommand{\NomProjet}{Gestion de la circulation des factures}
+\newcommand{\Filiere}{[Filière / classe à compléter]}
+\newcommand{\Auteur}{Mouad El-Alami}
+\newcommand{\DateRapport}{12 décembre 2026}
+
+\hypersetup{
+  pdfauthor={Mouad El-Alami},
+  pdftitle={Rapport descriptif initial - Gestion de la circulation des factures},
+  pdfsubject={Projet de module - Processus décisionnel Big Data}
+}
+
+% ---------- Styles ----------
+\definecolor{bleu}{RGB}{31,56,100}
+\definecolor{bleuclair}{RGB}{234,240,248}
+\definecolor{bleucadre}{RGB}{46,134,193}
+
+\titleformat{\chapter}[display]
+  {\bfseries\color{bleu}}
+  {\filleft\large\chaptertitlename\ \thechapter}
+  {0.5ex}
+  {\titlerule\vspace{1ex}\LARGE\raggedright}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+\titleformat{\section}{\large\bfseries\color{bleu}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{bleu}}{\thesubsection}{0.8em}{}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}\NomProjet}
+\fancyhead[R]{\small\color{gray}Projet de module Big Data}
+\fancyfoot[L]{\small\color{gray}Document de cadrage initial}
+\fancyfoot[R]{\small\color{gray}Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.2}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+% ====================================================================
+%  Page de garde
+% ====================================================================
+\begin{titlepage}
+\centering
+\includegraphics[width=8cm]{logo_emsi.png}\par
+\vspace{0.8cm}
+{\large\bfseries\color{bleu}ÉCOLE MAROCAINE DES SCIENCES DE L'INGÉNIEUR\par}
+\vspace{0.3cm}
+{\large Projet de module -- Processus décisionnel Big Data\par}
+
+\vspace{1.4cm}
+\begin{tcolorbox}[width=0.88\textwidth,colback=bleuclair,colframe=bleucadre,
+                  arc=3mm,boxrule=0.8pt,halign=center,top=5mm,bottom=5mm]
+{\LARGE\bfseries\color{bleu}GESTION DE LA CIRCULATION\\[1mm] DES FACTURES\par}
+\vspace{3mm}
+{\large Pipeline de suivi et d'analyse du circuit\\ des factures fournisseurs, basé sur Apache Spark\par}
+\end{tcolorbox}
+
+\vspace{1.6cm}
+{\Large\bfseries Rapport descriptif initial du projet\par}
+\vspace{0.2cm}
+{\large Présentation du sujet et spécifications\par}
+
+\vspace{1.6cm}
+\begin{tabular}{@{}L{4.8cm}L{8cm}@{}}
+\textbf{Établissement}       & EMSI \\
+\textbf{Filière / Classe}    & \Filiere \\
+\textbf{Module}              & Processus décisionnel Big Data \\
+\textbf{Enseignante}         & Pr. Meriem BENHADDI \\
+\textbf{Réalisé par}         & \Auteur \\
+\textbf{Année universitaire} & 2026--2027 \\
+\end{tabular}
+
+\vfill
+{\small\color{gray}Version 1.0\\ \DateRapport\par}
+\end{titlepage}
+
+% ====================================================================
+%  Résumé et table des matières
+% ====================================================================
+\pagenumbering{roman}
+
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+Le projet \textbf{\NomProjet} consiste à concevoir une application Big Data dédiée au suivi des
+factures fournisseurs d'une entreprise. Chaque facture suit un circuit : réception, vérification,
+validation hiérarchique, paiement, puis archivage. L'application a pour but de mesurer les délais
+de ce circuit, de repérer les factures en retard et d'identifier les étapes où elles restent
+bloquées.
+
+Le traitement repose sur \textbf{Apache Spark}. Les RDD, les DataFrames et Spark SQL servent aux
+traitements par lots. Spark Structured Streaming traite un flux simulé de changements de statut. Le
+circuit est aussi étudié comme un graphe d'acteurs, afin de repérer les points de blocage.
+
+Le projet est réalisé par une seule personne. Son périmètre est donc volontairement limité à
+\textbf{six fonctionnalités}. Une première version du code existe déjà ; le travail restant est estimé
+à moins de cinq heures (section~\ref{sec:plan}). Les résultats détaillés sont réservés au rapport final.
+
+\medskip
+\textbf{Mots-clés :} Big Data, Apache Spark, PySpark, RDD, DataFrames, Spark SQL, Structured
+Streaming, graphe, MySQL, factures fournisseurs, délais de paiement.
+
+\tableofcontents
+
+\clearpage
+\pagenumbering{arabic}
+
+% ====================================================================
+\chapter{Présentation du projet}
+% ====================================================================
+
+\section{Contexte général}
+
+Une entreprise reçoit chaque jour des factures de ses fournisseurs. Avant d'être payée, une facture
+passe entre plusieurs mains : le service courrier l'enregistre, un comptable la vérifie, un chef de
+service la valide, le directeur financier intervient pour les montants importants, puis la trésorerie
+exécute le paiement.
+
+Chaque passage produit une trace : un statut, une date et un acteur. Ces traces s'accumulent
+rapidement, car une seule facture génère plusieurs événements. Leur analyse permet de comprendre où
+le temps est perdu. Un retard de paiement peut entraîner des pénalités et dégrader la relation avec
+le fournisseur.
+
+Dans le cadre du module, ce sujet offre un cas d'usage concret pour mettre en pratique les notions
+étudiées en cours et en travaux pratiques.
+
+\section{Problématique}
+
+Comment suivre la circulation des factures, mesurer les délais de chaque étape et repérer les retards
+et les blocages, en s'appuyant sur les principales composantes d'Apache Spark ?
+
+\section{Objectif}
+
+L'objectif est de réaliser un pipeline Spark simple et complet, qui :
+\begin{itemize}
+  \item charge les données du circuit dans une base MySQL ;
+  \item nettoie ces données et calcule des indicateurs de délai et de retard ;
+  \item traite un flux simulé de changements de statut ;
+  \item analyse les échanges entre acteurs sous forme de graphe.
+\end{itemize}
+
+\section{Lien avec le Big Data}
+
+Le jeu de données a la taille d'un prototype, mais le sujet présente plusieurs caractéristiques vues en
+cours : un historique qui grossit sans cesse (volume), des statuts qui changent en continu (vélocité),
+des sources différentes (variété) et des données imparfaites (véracité). La valeur recherchée est la
+réduction des retards de paiement.
+
+% ====================================================================
+\chapter{Périmètre et spécifications fonctionnelles}
+% ====================================================================
+
+\section{Périmètre}
+
+Le projet porte sur l'analyse du circuit des factures, et non sur la gestion comptable elle-même. Le
+tableau~\ref{tab:perimetre} fixe ce qui est inclus et ce qui ne l'est pas.
+
+\begin{table}[htbp]
+\centering
+\caption{Périmètre du projet}
+\label{tab:perimetre}
+\begin{tabular}{@{}L{7.4cm}L{7.4cm}@{}}
+\toprule
+\textbf{Inclus} & \textbf{Exclu} \\
+\midrule
+Données fictives stockées dans MySQL & Données réelles ou connexion à un ERP \\
+Calcul des délais, des retards et des blocages & Saisie, modification ou paiement de factures \\
+Flux simulé en local & Flux de production, Apache Kafka \\
+Graphe programmé en RDD & Composant GraphX en Scala \\
+Résultats en console et dans MySQL & Interface web ou tableau de bord graphique \\
+Exécution sur un seul poste & Cluster de plusieurs machines \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Acteurs du circuit}
+
+Les acteurs du tableau~\ref{tab:acteurs} interviennent dans le circuit et sont enregistrés dans la
+base. L'utilisateur de l'application est, lui, un responsable financier ou un analyste qui consulte
+les indicateurs et les alertes.
+
+\begin{table}[htbp]
+\centering
+\caption{Acteurs du circuit}
+\label{tab:acteurs}
+\begin{tabular}{@{}L{3.6cm}L{9.2cm}r@{}}
+\toprule
+\textbf{Rôle} & \textbf{Action} & \textbf{Effectif} \\
+\midrule
+Réception             & Enregistre la facture reçue & 3 \\
+Comptable             & Vérifie les montants, la TVA et le bon de commande & 4 \\
+Chef de service       & Effectue la validation de niveau 1 (un chef par service) & 5 \\
+Directeur financier   & Effectue la validation de niveau 2, au-delà de 10\,000~MAD TTC & 1 \\
+Trésorier             & Exécute le paiement & 2 \\
+Archiviste            & Archive la facture & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Cycle de vie d'une facture}
+
+La figure~\ref{fig:cycle} présente les statuts possibles. La validation de niveau 2 ne concerne que
+les factures de plus de 10\,000~MAD TTC. Une facture peut être rejetée lors de la vérification ou de
+la validation de niveau 1 ; elle sort alors du circuit et retourne au fournisseur.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  etat/.style={draw=bleucadre,fill=bleuclair,rounded corners=2pt,font=\ttfamily\scriptsize,
+               minimum height=8mm,inner xsep=4pt},
+  rejet/.style={etat,draw=red!60!black,fill=red!8},
+  fl/.style={-{Stealth[length=2mm]},thick,color=bleu},
+  node distance=6mm]
+  \node[etat] (r) {RECUE};
+  \node[etat,right=of r]  (v)  {VERIFIEE};
+  \node[etat,right=of v]  (n1) {VALIDEE\_N1};
+  \node[etat,right=of n1,dashed] (n2) {VALIDEE\_N2};
+  \node[etat,right=of n2] (p)  {PAYEE};
+  \node[etat,right=of p]  (a)  {ARCHIVEE};
+  \node[rejet,below=12mm of v] (x) {REJETEE};
+  \draw[fl] (r) -- (v);
+  \draw[fl] (v) -- (n1);
+  \draw[fl] (n1) -- (n2);
+  \draw[fl] (n2) -- (p);
+  \draw[fl] (p) -- (a);
+  \draw[fl] (n1.north) to[bend left=25]
+     node[above,font=\scriptsize,color=black] {montant $\leq$ 10\,000 MAD} (p.north);
+  \draw[fl,color=red!60!black] (r) -- (x);
+  \draw[fl,color=red!60!black] (v) -- (x);
+\end{tikzpicture}
+\caption{Cycle de vie d'une facture}
+\label{fig:cycle}
+\end{figure}
+
+\section{Spécifications fonctionnelles}
+\label{sec:specs}
+
+L'application comporte six fonctionnalités. Chacune illustre une partie du cours et produit un résultat
+simple à vérifier (tableau~\ref{tab:specs}).
+
+\begin{table}[htbp]
+\centering
+\caption{Spécifications fonctionnelles}
+\label{tab:specs}
+\begin{tabular}{@{}L{0.8cm}L{3.4cm}L{7.6cm}L{2.9cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Fonctionnalité} & \textbf{Description} & \textbf{Technologie} \\
+\midrule
+F1 & Charger les données & Lire les fichiers CSV et les écrire dans les tables MySQL. & MySQL, JDBC \\
+F2 & Compter et totaliser & Calculer le nombre de factures par statut et le montant par fournisseur. & RDD \\
+F3 & Nettoyer et mesurer les délais & Corriger les montants manquants, supprimer les doublons et calculer la durée de chaque étape. & DataFrames \\
+F4 & Repérer retards et blocages & Lister les factures échues non payées, les montants en attente par validateur et les fournisseurs souvent rejetés. & Spark SQL \\
+F5 & Suivre les statuts en continu & Compter les événements par statut et signaler les factures à gros montant. & Structured Streaming \\
+F6 & Analyser le circuit & Construire le graphe des acteurs, puis calculer les degrés, les délais et le PageRank. & Graphe en RDD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Extension facultative :} la prédiction du retard de paiement avec Spark MLlib pourra être
+ajoutée après le cours correspondant. Elle n'est pas comprise dans les six fonctionnalités ni dans
+l'estimation du temps de travail.
+
+\section{Exemple d'utilisation}
+
+Un responsable financier veut savoir pourquoi certaines factures sont payées tardivement. Il consulte
+le délai moyen de chaque étape (F3), puis les montants en attente par validateur (F4), et repère le
+service concerné. Le graphe (F6) lui montre les transmissions les plus lentes. Le suivi en continu (F5)
+lui signale les nouvelles factures à gros montant.
+
+% ====================================================================
+\chapter{Données et modèle de stockage}
+% ====================================================================
+
+\section{Source des données}
+
+Les factures réelles d'une entreprise sont confidentielles. Le projet utilise donc un \textbf{jeu de
+données fictif}, produit par un script Python toujours identique d'une exécution à l'autre. Les factures
+couvrent la période de janvier 2025 à novembre 2026. Les événements les plus récents sont aussi rejoués
+pour simuler le flux.
+
+Le jeu contient volontairement environ 1~\% de montants hors taxes manquants, environ 0,5~\% d'événements
+en double et un chef de service plus lent que les autres. L'analyse doit retrouver ces anomalies, ce qui
+permet de la vérifier.
+
+\section{Modèle relationnel}
+
+La base \code{gestion\_factures} contient cinq tables, décrites dans le tableau~\ref{tab:tables} et
+reliées comme le montre la figure~\ref{fig:mr}.
+
+\begin{table}[htbp]
+\centering
+\caption{Tables de la base de données}
+\label{tab:tables}
+\begin{tabular}{@{}L{3.6cm}L{9.4cm}r@{}}
+\toprule
+\textbf{Table} & \textbf{Rôle et principaux attributs} & \textbf{Lignes} \\
+\midrule
+\code{fournisseur} & Émetteur des factures : identifiant, raison sociale, ville, secteur, délai contractuel (30, 45 ou 60 jours). & 50 \\
+\code{acteur} & Employé intervenant dans le circuit : identifiant, nom, prénom, rôle, service. & 17 \\
+\code{facture} & Facture reçue : identifiant, numéro, fournisseur, service, dates d'émission, de réception et d'échéance, montants HT et TTC, TVA, statut actuel. & 5\,000 \\
+\code{historique\_statut} & Changement de statut : identifiant, facture, statut, date et heure, acteur. & 23\,871 \\
+\code{paiement} & Règlement d'une facture : identifiant, facture, date, montant payé, mode de paiement. & 4\,143 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  tbl/.style={draw=bleucadre,fill=bleuclair,rounded corners=2pt,font=\ttfamily\small,
+              minimum height=9mm,minimum width=3.2cm},
+  lien/.style={thick,color=bleu},
+  card/.style={font=\scriptsize,color=black}]
+  \node[tbl] (fo) at (0,0)    {fournisseur};
+  \node[tbl] (fa) at (5.2,0)  {facture};
+  \node[tbl] (pa) at (10.4,0) {paiement};
+  \node[tbl] (hi) at (5.2,-2.2)  {historique\_statut};
+  \node[tbl] (ac) at (10.4,-2.2) {acteur};
+  \draw[lien] (fo) -- node[card,above,pos=0.15] {1} node[card,above,pos=0.85] {n} (fa);
+  \draw[lien] (fa) -- node[card,above,pos=0.15] {1} node[card,above,pos=0.85] {0..1} (pa);
+  \draw[lien] (fa) -- node[card,right,pos=0.2] {1} node[card,right,pos=0.8] {n} (hi);
+  \draw[lien] (hi) -- node[card,above,pos=0.15] {n} node[card,above,pos=0.85] {1} (ac);
+\end{tikzpicture}
+\caption{Relations entre les tables}
+\label{fig:mr}
+\end{figure}
+
+Les clés primaires et étrangères garantissent la cohérence entre les tables. La table
+\code{historique\_statut} est la plus importante pour l'analyse : elle permet de reconstituer le
+parcours complet de chaque facture.
+
+\section{Préparation des données}
+
+La préparation se limite à deux corrections : un montant HT manquant est recalculé à partir du montant
+TTC et de la TVA, et les événements en double sont supprimés. Les données nettoyées sont écrites dans des
+tables séparées, afin de conserver les données d'origine.
+
+% ====================================================================
+\chapter{Architecture technique}
+% ====================================================================
+
+\section{Architecture générale}
+
+Chaque traitement est un script indépendant (figure~\ref{fig:archi}). Les échanges entre Spark et MySQL
+passent par le connecteur JDBC.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  bloc/.style={draw=bleucadre,fill=bleuclair,rounded corners=3pt,align=center,font=\small,
+               text width=3cm,minimum height=3.4cm},
+  flux/.style={draw=bleucadre,fill=white,rounded corners=3pt,align=center,font=\small,
+               text width=3cm,minimum height=1.6cm},
+  fl/.style={-{Stealth[length=2.2mm]},thick,color=bleu}]
+  \node[bloc] (s) at (0,0)    {\textbf{Sources}\\[2mm] Générateur Python\\ Fichiers CSV};
+  \node[bloc] (b) at (4.1,0)  {\textbf{Stockage}\\[2mm] MySQL\\ \ttfamily\footnotesize gestion\_factures};
+  \node[bloc] (t) at (8.2,0)  {\textbf{Spark (lots)}\\[2mm] RDD\\ DataFrames\\ Spark SQL\\ Graphe en RDD};
+  \node[bloc] (r) at (12.3,0) {\textbf{Restitution}\\[2mm] Tables d'indicateurs\\ Affichage console};
+  \node[flux] (so) at (0,-3.6)   {Serveur socket\\ (flux simulé)};
+  \node[flux] (st) at (8.2,-3.6) {Structured\\ Streaming};
+  \draw[fl] (s) -- (b);
+  \draw[fl] (b) -- (t);
+  \draw[fl] (t) -- (r);
+  \draw[fl] (s) -- (so);
+  \draw[fl] (so) -- (st);
+  \draw[fl] (st.east) -| (r.south);
+\end{tikzpicture}
+\caption{Architecture de l'application}
+\label{fig:archi}
+\end{figure}
+
+\section{Rôle des composants Spark}
+
+\begin{itemize}
+  \item \textbf{RDD :} opérations de base (\code{map}, \code{filter}) et opérations sur des paires
+        clé-valeur (\code{reduceByKey}, \code{countByKey}) pour les comptages et les totaux.
+  \item \textbf{DataFrames :} nettoyage, puis calcul des durées avec la fonction de fenêtre \code{lag},
+        appliquée aux événements d'une même facture.
+  \item \textbf{Spark SQL :} requêtes sur des vues temporaires pour les retards, les montants en attente
+        et les fournisseurs.
+  \item \textbf{Structured Streaming :} lecture d'un socket par micro-lots de 10 secondes. Les compteurs
+        utilisent le mode \code{complete}. Les alertes, en mode \code{append}, concernent les factures de
+        plus de 30\,000~MAD rejetées, validées par le directeur financier ou payées.
+  \item \textbf{Graphe en RDD :} les sommets sont les acteurs ; une arête relie deux acteurs lorsqu'une
+        facture passe de l'un à l'autre.
+\end{itemize}
+
+GraphX ne propose pas d'API Python. Le graphe est donc construit à partir de deux RDD, l'un pour les
+sommets et l'autre pour les arêtes, selon la définition donnée en cours.
+
+\section{Outils utilisés}
+
+Le projet utilise Python avec PySpark 4.2.0, Java 17, MySQL (XAMPP) et son connecteur JDBC. Spark
+s'exécute en mode local sous Windows. Le code est écrit avec VS Code et versionné avec Git.
+
+% ====================================================================
+\chapter{Organisation et validation}
+% ====================================================================
+
+\section{État d'avancement}
+\label{sec:avancement}
+
+Au \DateRapport, une première version des six fonctionnalités est écrite. Le travail restant consiste à
+relancer l'ensemble, à vérifier les résultats et à préparer le rendu.
+
+\section{Travail restant}
+\label{sec:plan}
+
+Le tableau~\ref{tab:plan} donne une estimation pour une personne. Les tâches sont indépendantes et
+peuvent être réparties sur plusieurs jours.
+
+\begin{table}[htbp]
+\centering
+\caption{Estimation du travail restant}
+\label{tab:plan}
+\begin{tabular}{@{}cL{11.4cm}r@{}}
+\toprule
+\textbf{Étape} & \textbf{Travail} & \textbf{Durée} \\
+\midrule
+1 & Relancer le chargement et les traitements F1 à F4, puis contrôler les résultats & 1 h 00 \\
+2 & Relancer le streaming (F5) et le graphe (F6) & 0 h 30 \\
+3 & Relire le code et préparer les explications & 1 h 00 \\
+4 & Rédiger le rapport final à partir des résultats obtenus & 1 h 15 \\
+5 & Préparer et répéter la démonstration & 0 h 45 \\
+\midrule
+  & \textbf{Total} & \textbf{4 h 30} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Vérifications prévues}
+
+\begin{enumerate}
+  \item F1 : le nombre de lignes est le même dans les fichiers CSV et dans MySQL.
+  \item F2 : la somme des factures par statut est égale au nombre total de factures.
+  \item F3 : il ne reste ni montant manquant ni doublon après le nettoyage.
+  \item F4 : le chef de service volontairement ralenti ressort dans les résultats.
+  \item F5 : le nombre d'événements traités est égal au nombre d'événements envoyés.
+  \item F6 : le graphe contient les 17 acteurs et la somme des PageRank vaut 1.
+\end{enumerate}
+
+\section{Livrables}
+
+Les livrables sont le code source, le script de création de la base, le jeu de données, les instructions
+d'exécution et le rapport final.
+
+% ====================================================================
+\chapter{Limites et conclusion}
+% ====================================================================
+
+\section{Limites}
+
+Le projet est un prototype académique. Les données sont fictives : les conclusions ne s'appliquent pas à
+une entreprise réelle. L'exécution sur un seul poste ne montre pas le gain d'un véritable cluster. Enfin,
+la source socket convient à une démonstration, mais ne permet pas de reprendre un flux interrompu sans
+perte.
+
+\section{Perspectives}
+
+Trois extensions sont possibles après le rendu : la prédiction du retard avec MLlib, un tableau de bord
+graphique et l'utilisation d'Apache Kafka pour le flux.
+
+\section{Conclusion}
+
+Ce projet applique les principales notions du module à un cas concret : le suivi des factures
+fournisseurs. Son périmètre est limité à six fonctionnalités, vérifiables et adaptées au travail d'une
+seule personne. Il reste à valider avec l'enseignante.
+
+% ====================================================================
+\chapter*{Références documentaires}
+\addcontentsline{toc}{chapter}{Références documentaires}
+% ====================================================================
+
+\begin{enumerate}
+  \item M. BENHADDI, supports du module \emph{Processus décisionnel Big Data} : Rappel Big Data et
+        Hadoop, Spark, Spark Streaming, et travaux pratiques 1 à 6, EMSI, 2026--2027.
+  \item Apache Spark, documentation officielle : \url{https://spark.apache.org/docs/latest/}
+  \item Apache Spark, guide RDD :
+        \url{https://spark.apache.org/docs/latest/rdd-programming-guide.html}
+  \item Apache Spark, guide SQL et DataFrames :
+        \url{https://spark.apache.org/docs/latest/sql-programming-guide.html}
+  \item Apache Spark, guide Structured Streaming :
+        \url{https://spark.apache.org/docs/latest/streaming/index.html}
+  \item MySQL, documentation officielle : \url{https://dev.mysql.com/doc/}
+\end{enumerate}
+
+\end{document}

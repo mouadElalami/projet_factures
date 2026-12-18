@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rapport d'avancement – Gestion de la circulation des factures</title>
+<style>
+  @page {
+    size: A4;
+    margin: 22mm 22mm 20mm 22mm;
+    @top-left   { content: "Gestion de la circulation des factures"; font: 9pt "Segoe UI", Arial, sans-serif; color: #888; }
+    @top-right  { content: "Projet de module Big Data"; font: 9pt "Segoe UI", Arial, sans-serif; color: #888; }
+    @bottom-left  { content: "Rapport d'avancement"; font: 9pt "Segoe UI", Arial, sans-serif; color: #888; }
+    @bottom-right { content: "Page " counter(page) " sur " counter(pages); font: 9pt "Segoe UI", Arial, sans-serif; color: #888; }
+  }
+  @page :first { @top-left { content: none; } @top-right { content: none; }
+                 @bottom-left { content: none; } @bottom-right { content: none; } }
+
+  :root { --bleu: rgb(31,56,100); --bleuclair: rgb(234,240,248); --cadre: rgb(46,134,193);
+          --vert: #1e7b45; --vertclair: #e6f4ea; --orange: #b26a00; --orangeclair: #fff4e0;
+          --rouge: #a12a2a; }
+  * { box-sizing: border-box; }
+  body { font-family: "Cambria", "Georgia", serif; font-size: 10.8pt; line-height: 1.45; color: #222; margin: 0; }
+  h1, h2, h3, .sans { font-family: "Segoe UI", Arial, sans-serif; }
+  h1 { color: var(--bleu); font-size: 19pt; border-bottom: 1.5px solid var(--bleu); padding-bottom: 4px;
+       margin: 0 0 12px; break-before: page; }
+  h1 .num { font-size: 11pt; display: block; color: #6b7a90; font-weight: 600; letter-spacing: .5px; }
+  h1.suite { break-before: auto; margin-top: 26px; }
+  h2 { color: var(--bleu); font-size: 13pt; margin: 18px 0 6px; break-after: avoid; }
+  h3 { color: var(--bleu); font-size: 11pt; margin: 12px 0 4px; break-after: avoid; }
+  p { margin: 5px 0 7px; text-align: justify; }
+  ul, ol { margin: 4px 0 8px; padding-left: 22px; } li { margin: 2px 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.3pt; background: #f2f4f7; padding: 0 3px; border-radius: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 4px; font-size: 9.6pt; break-inside: avoid;
+          font-family: "Segoe UI", Arial, sans-serif; }
+  th { text-align: left; border-top: 1.5px solid #333; border-bottom: 1px solid #333; padding: 4px 6px; background: var(--bleuclair); }
+  td { padding: 3.5px 6px; border-bottom: 0.5px solid #ddd; vertical-align: top; }
+  tr:last-child td { border-bottom: 1.5px solid #333; }
+  td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  .caption { text-align: center; font-size: 9.3pt; color: #444; margin: 2px 0 12px; font-style: italic; }
+  .badge { display: inline-block; font: 600 8.5pt "Segoe UI", Arial, sans-serif; padding: 1px 7px; border-radius: 9px; white-space: nowrap; }
+  .ok { background: var(--vertclair); color: var(--vert); }
+  .wait { background: var(--orangeclair); color: var(--orange); }
+  .todo { background: #eee; color: #555; }
+  .box { border: 0.8px solid var(--cadre); background: var(--bleuclair); border-radius: 4px; padding: 8px 12px; margin: 10px 0; break-inside: avoid; }
+  .box.warn { border-color: #d9a441; background: var(--orangeclair); }
+  .box b.t { font-family: "Segoe UI", Arial, sans-serif; color: var(--bleu); }
+  pre { font-family: Consolas, monospace; font-size: 8.6pt; background: #f6f7f9; border-left: 3px solid var(--cadre);
+        padding: 6px 10px; margin: 6px 0 10px; white-space: pre; overflow: hidden; break-inside: avoid; line-height: 1.3; }
+
+  /* Page de garde */
+  .garde { height: 250mm; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .garde img { width: 75mm; margin-top: 4mm; }
+  .garde .ecole { font: 700 13pt "Segoe UI", Arial, sans-serif; color: var(--bleu); margin-top: 8mm; }
+  .garde .module { font-size: 13pt; margin-top: 2mm; }
+  .garde .titre { border: 0.8px solid var(--cadre); background: var(--bleuclair); border-radius: 3mm;
+                  width: 88%; padding: 7mm 5mm; margin-top: 13mm; }
+  .garde .titre .t1 { font: 700 21pt "Segoe UI", Arial, sans-serif; color: var(--bleu); line-height: 1.2; }
+  .garde .titre .t2 { font-size: 12.5pt; margin-top: 3mm; }
+  .garde .type { font: 700 16pt "Segoe UI", Arial, sans-serif; margin-top: 14mm; }
+  .garde .sous { font-size: 12.5pt; margin-top: 1mm; }
+  .garde table { width: auto; margin: 13mm auto 0; font-size: 11pt; border: none; }
+  .garde table td { border: none; padding: 2px 10px; text-align: left; }
+  .garde .version { margin-top: auto; color: #777; font-size: 10pt; }
+
+  /* Jauge */
+  .jauge { display: flex; height: 16px; border-radius: 3px; overflow: hidden; margin: 6px 0 2px; border: 0.5px solid #bbb; }
+  .jauge div { height: 100%; }
+  .legende { font: 8.8pt "Segoe UI", Arial, sans-serif; color: #444; }
+  .legende span { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin: 0 4px 0 12px; }
+  .kpis { display: flex; gap: 8px; margin: 10px 0; }
+  .kpi { flex: 1; border: 0.8px solid #cfd8e3; border-radius: 4px; padding: 6px 8px; text-align: center; }
+  .kpi .v { font: 700 16pt "Segoe UI", Arial, sans-serif; color: var(--bleu); }
+  .kpi .l { font: 8.6pt "Segoe UI", Arial, sans-serif; color: #555; }
+  .toc { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; }
+  .toc div { padding: 3px 0; border-bottom: 0.5px dotted #bbb; }
+  .toc .s { padding-left: 18px; font-size: 9.8pt; color: #444; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PAGE DE GARDE ============================ -->
+<section class="garde">
+  <img src="logo_emsi.png" alt="EMSI">
+  <div class="ecole">ÉCOLE MAROCAINE DES SCIENCES DE L'INGÉNIEUR</div>
+  <div class="module">Projet de module – Processus décisionnel Big Data</div>
+  <div class="titre">
+    <div class="t1">GESTION DE LA CIRCULATION<br>DES FACTURES</div>
+    <div class="t2">Pipeline de suivi et d'analyse du circuit<br>des factures fournisseurs, basé sur Apache Spark</div>
+  </div>
+  <div class="type">Rapport d'avancement</div>
+  <div class="sous">État du projet, résultats obtenus et travail restant</div>
+  <table>
+    <tr><td><b>Établissement</b></td><td>EMSI</td></tr>
+    <tr><td><b>Filière / Classe</b></td><td>[Filière / classe à compléter]</td></tr>
+    <tr><td><b>Module</b></td><td>Processus décisionnel Big Data</td></tr>
+    <tr><td><b>Enseignante</b></td><td>Pr. Meriem BENHADDI</td></tr>
+    <tr><td><b>Réalisé par</b></td><td>Mouad El-Alami</td></tr>
+    <tr><td><b>Année universitaire</b></td><td>2026–2027</td></tr>
+  </table>
+  <div class="version">Version 2.0<br>16 décembre 2026</div>
+</section>
+
+<!-- ============================ RÉSUMÉ + SOMMAIRE ============================ -->
+<h1>Résumé</h1>
+<p>Ce rapport fait le point sur le projet <b>Gestion de la circulation des factures</b>. Il fait suite au
+rapport descriptif initial (version 1.0, 12 décembre 2026), qui fixait le périmètre à six
+fonctionnalités, notées F1 à F6.</p>
+<p><b>Les six fonctionnalités prévues sont réalisées, exécutées et vérifiées.</b> La base MySQL est
+chargée. Les traitements RDD, DataFrames et Spark SQL produisent les indicateurs de délai, de retard et
+de blocage. Le flux de changements de statut est traité avec Structured Streaming. Le circuit est
+analysé comme un graphe d'acteurs, programmé en RDD. Les six contrôles prévus dans le rapport initial
+donnent tous le résultat attendu.</p>
+<p>Il reste l'extension <b>MLlib</b> (prédiction du retard de paiement), prévue après le cours
+correspondant, ainsi que la validation du sujet par l'enseignante, la préparation de la démonstration et
+la rédaction du rapport final.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">6 / 6</div><div class="l">fonctionnalités réalisées</div></div>
+  <div class="kpi"><div class="v">6 / 6</div><div class="l">contrôles réussis</div></div>
+  <div class="kpi"><div class="v">8</div><div class="l">scripts Spark</div></div>
+  <div class="kpi"><div class="v">≈ 1 000</div><div class="l">lignes de code</div></div>
+</div>
+
+<h2 style="margin-top:22px">Sommaire</h2>
+<div class="toc">
+  <div>1. Rappel du projet</div>
+  <div>2. Synthèse de l'avancement</div>
+  <div>3. Travaux réalisés</div>
+  <div class="s">3.1 Base de données (F1) · 3.2 RDD (F2) · 3.3 DataFrames (F3) · 3.4 Spark SQL (F4) · 3.5 Streaming (F5) · 3.6 Graphe (F6)</div>
+  <div>4. Vérification des résultats</div>
+  <div>5. Difficultés rencontrées et solutions</div>
+  <div>6. Écarts par rapport au plan initial</div>
+  <div>7. Travail restant et prochaines étapes</div>
+  <div>8. Conclusion</div>
+</div>
+
+<!-- ============================ 1. RAPPEL ============================ -->
+<h1><span class="num">CHAPITRE 1</span>Rappel du projet</h1>
+<p>Une facture fournisseur suit un circuit : <b>réception → vérification → validation de niveau 1
+(chef de service) → validation de niveau 2 (directeur financier, au-delà de 10 000 MAD TTC) → paiement →
+archivage</b>. Elle peut être rejetée à la réception, à la vérification ou à la validation de niveau 1.
+Chaque passage laisse une trace : un statut, une date et un acteur.</p>
+<p><b>Problématique :</b> comment suivre la circulation des factures, mesurer les délais de chaque
+étape et repérer les retards et les blocages, en s'appuyant sur les principales composantes
+d'Apache Spark ?</p>
+
+<table>
+  <tr><th style="width:8%">ID</th><th style="width:30%">Fonctionnalité</th><th>Résultat attendu</th><th style="width:20%">Technologie</th></tr>
+  <tr><td>F1</td><td>Charger les données</td><td>Tables MySQL alimentées depuis les CSV</td><td>MySQL, JDBC</td></tr>
+  <tr><td>F2</td><td>Compter et totaliser</td><td>Factures par statut, montant par fournisseur</td><td>RDD</td></tr>
+  <tr><td>F3</td><td>Nettoyer et mesurer les délais</td><td>Données propres, durée de chaque étape</td><td>DataFrames</td></tr>
+  <tr><td>F4</td><td>Repérer retards et blocages</td><td>Factures échues, attente par validateur, fournisseurs rejetés</td><td>Spark SQL</td></tr>
+  <tr><td>F5</td><td>Suivre les statuts en continu</td><td>Compteurs par statut, alertes gros montants</td><td>Structured Streaming</td></tr>
+  <tr><td>F6</td><td>Analyser le circuit</td><td>Degrés, délais par transmission, PageRank</td><td>Graphe en RDD</td></tr>
+</table>
+<div class="caption">Tableau 1 – Fonctionnalités définies dans le rapport initial</div>
+
+<p>Les données sont <b>fictives</b> et produites par un script Python déterministe : 50 fournisseurs,
+17 acteurs, 5 000 factures (janvier 2025 – novembre 2026), 23 871 changements de statut et 4 143
+paiements. Le générateur introduit volontairement environ 1 % de montants HT manquants, environ 0,5 %
+d'événements en double et un chef de service plus lent que les autres. Ces anomalies servent à vérifier
+que l'analyse les retrouve.</p>
+
+<!-- ============================ 2. SYNTHÈSE ============================ -->
+<h1><span class="num">CHAPITRE 2</span>Synthèse de l'avancement</h1>
+
+<h2>2.1 Vue d'ensemble</h2>
+<div class="jauge">
+  <div style="width:75%;background:#2e86c1"></div>
+  <div style="width:10%;background:#d9a441"></div>
+  <div style="width:15%;background:#d6dbe1"></div>
+</div>
+<div class="legende"><span style="background:#2e86c1;margin-left:0"></span>Réalisé et vérifié
+  <span style="background:#d9a441"></span>Partiel / en attente de validation
+  <span style="background:#d6dbe1"></span>À faire</div>
+<p style="font-size:9pt;color:#555">Répartition indicative établie sur les exigences du sujet (tableau 3), et non sur un temps mesuré.</p>
+
+<h2>2.2 État par fonctionnalité</h2>
+<table>
+  <tr><th style="width:7%">ID</th><th style="width:27%">Script</th><th>Réalisation</th><th style="width:13%">État</th></tr>
+  <tr><td>F1</td><td><code>00_chargement_bd.py</code></td><td>Schéma MySQL (5 tables, clés étrangères), chargement CSV → JDBC</td><td><span class="badge ok">Terminé</span></td></tr>
+  <tr><td>F2</td><td><code>01_rdd.py</code></td><td>Création, transformations, actions, paires clé-valeur, lineage</td><td><span class="badge ok">Terminé</span></td></tr>
+  <tr><td>F3</td><td><code>02_dataframes.py</code></td><td>Nettoyage, délais par étape (<code>lag</code>), retards, pivot, <code>rank</code>, UDF</td><td><span class="badge ok">Terminé</span></td></tr>
+  <tr><td>F4</td><td><code>03_spark_sql.py</code></td><td>Vues temporaires et JDBC, retards, goulots, KPI fournisseurs, écriture MySQL</td><td><span class="badge ok">Terminé</span></td></tr>
+  <tr><td>F5</td><td><code>04_streaming_serveur.py</code><br><code>04_streaming_factures.py</code></td><td>Serveur socket multi-clients, compteurs (<code>complete</code>), alertes (<code>append</code>), <code>foreachBatch</code> → MySQL, checkpoint</td><td><span class="badge ok">Terminé</span></td></tr>
+  <tr><td>F6</td><td><code>06_graphe_rdd.py</code></td><td>Sommets et arêtes en RDD, degrés, triplets, goulots, PageRank itératif</td><td><span class="badge ok">Terminé</span></td></tr>
+  <tr><td>Ext.</td><td>—</td><td>Prédiction du retard de paiement (MLlib)</td><td><span class="badge wait">Après le cours</span></td></tr>
+</table>
+<div class="caption">Tableau 2 – Avancement des fonctionnalités</div>
+
+<h2>2.3 Exigences du sujet</h2>
+<table>
+  <tr><th style="width:42%">Exigence</th><th>Commentaire</th><th style="width:16%">État</th></tr>
+  <tr><td>Choix du thème et document descriptif</td><td>Rapport initial v1.0 remis</td><td><span class="badge wait">Validation à obtenir</span></td></tr>
+  <tr><td>Création de la base de données</td><td>MySQL (XAMPP), base <code>gestion_factures</code></td><td><span class="badge ok">Fait</span></td></tr>
+  <tr><td>RDD, DataFrames, Spark SQL</td><td>Trois scripts batch indépendants</td><td><span class="badge ok">Fait</span></td></tr>
+  <tr><td>Spark Streaming</td><td>Structured Streaming sur socket</td><td><span class="badge ok">Fait</span></td></tr>
+  <tr><td>GraphX</td><td>Pas d'API GraphX en Python : graphe programmé en RDD</td><td><span class="badge wait">Partiel</span></td></tr>
+  <tr><td>MLlib</td><td>Prévu après le cours correspondant</td><td><span class="badge todo">À faire</span></td></tr>
+  <tr><td>Présentation de l'avancement en séance</td><td>Ce rapport et <code>docs/resultats/</code> servent de support</td><td><span class="badge todo">En séance</span></td></tr>
+  <tr><td>Rapport final et livraison</td><td>Date de livraison non précisée</td><td><span class="badge todo">À faire</span></td></tr>
+</table>
+<div class="caption">Tableau 3 – Couverture des exigences du sujet</div>
+
+<!-- ============================ 3. TRAVAUX ============================ -->
+<h1><span class="num">CHAPITRE 3</span>Travaux réalisés</h1>
+<p>Chaque traitement est un script indépendant. Les échanges entre Spark et MySQL passent par le
+connecteur JDBC. Les sorties complètes de chaque script sont conservées dans <code>docs/resultats/</code> ;
+les extraits ci-dessous en proviennent.</p>
+
+<h2>3.1 Base de données et chargement (F1)</h2>
+<p>Le script <code>sql/schema.sql</code> crée les cinq tables (<code>fournisseur</code>, <code>acteur</code>,
+<code>facture</code>, <code>historique_statut</code>, <code>paiement</code>) avec leurs clés primaires et
+étrangères. Le script <code>00_chargement_bd.py</code> lit les CSV avec <code>spark.read.csv</code> et les
+écrit avec <code>write.jdbc</code>. Toutes les lignes sont chargées :</p>
+<table>
+  <tr><th>Table</th><th class="r">Lignes CSV</th><th class="r">Lignes MySQL</th></tr>
+  <tr><td><code>fournisseur</code></td><td class="r">50</td><td class="r">50</td></tr>
+  <tr><td><code>acteur</code></td><td class="r">17</td><td class="r">17</td></tr>
+  <tr><td><code>facture</code></td><td class="r">5 000</td><td class="r">5 000</td></tr>
+  <tr><td><code>historique_statut</code></td><td class="r">23 871</td><td class="r">23 871</td></tr>
+  <tr><td><code>paiement</code></td><td class="r">4 143</td><td class="r">4 143</td></tr>
+</table>
+<div class="caption">Tableau 4 – Contrôle du chargement</div>
+
+<h2>3.2 Traitements RDD (F2)</h2>
+<p>Le script <code>01_rdd.py</code> crée des RDD à partir d'un fichier texte (<code>textFile</code>,
+4 partitions) et d'une table JDBC. Il applique les transformations et actions du cours (<code>map</code>,
+<code>filter</code>, <code>distinct</code>, <code>subtract</code>, <code>top</code>, <code>reduce</code>,
+<code>stats</code>) puis les opérations sur paires (<code>reduceByKey</code>, <code>countByKey</code>,
+<code>mapValues</code>, <code>groupByKey</code>). Il affiche enfin le lineage avec
+<code>toDebugString</code>.</p>
+<ul>
+  <li>Statut actuel : 4 118 archivées, 732 rejetées, 150 encore dans le circuit.</li>
+  <li>Montant total : 40 990 908,89 MAD ; moyenne 8 198,18 MAD ; maximum 280 143,35 MAD.</li>
+  <li>1 212 factures dépassent 10 000 MAD et passent donc par le directeur financier.</li>
+  <li>4 268 factures n'ont jamais été rejetées (<code>subtract</code>).</li>
+</ul>
+
+<h2>3.3 DataFrames (F3)</h2>
+<p>Le script <code>02_dataframes.py</code> nettoie les données puis calcule la durée de chaque étape avec
+la fonction de fenêtre <code>lag</code>, appliquée aux événements d'une même facture triés par date.</p>
+<ul>
+  <li><b>Nettoyage :</b> 54 montants HT manquants recalculés à partir du TTC et de la TVA (0 restant) ;
+      118 événements en double supprimés (23 871 → 23 753).</li>
+  <li><b>Délai de paiement :</b> 14,4 jours en moyenne entre réception et paiement (de 1 à 78 jours).</li>
+  <li><b>Situation des factures :</b> 3 925 payées à temps, 218 payées en retard, 2 en retard et non payées.</li>
+  <li><b>Enrichissements :</b> tableau croisé statut × mois (<code>pivot</code>), classement des factures par
+      service (<code>rank</code>) et tranche de montant calculée par une UDF.</li>
+</ul>
+<table>
+  <tr><th>Étape atteinte</th><th class="r">Nombre</th><th class="r">Délai moyen (j)</th><th class="r">Délai max (j)</th></tr>
+  <tr><td>VALIDEE_N2</td><td class="r">1 027</td><td class="r">7,55</td><td class="r">44,9</td></tr>
+  <tr><td>PAYEE</td><td class="r">4 143</td><td class="r">6,10</td><td class="r">47,5</td></tr>
+  <tr><td>ARCHIVEE</td><td class="r">4 118</td><td class="r">5,05</td><td class="r">45,0</td></tr>
+  <tr><td>VALIDEE_N1</td><td class="r">4 192</td><td class="r">4,26</td><td class="r">57,2</td></tr>
+  <tr><td>REJETEE</td><td class="r">732</td><td class="r">3,05</td><td class="r">36,7</td></tr>
+  <tr><td>VERIFIEE</td><td class="r">4 541</td><td class="r">2,19</td><td class="r">17,8</td></tr>
+</table>
+<div class="caption">Tableau 5 – Délai moyen pour atteindre chaque étape</div>
+<p>Les tables nettoyées <code>facture_propre</code> et <code>historique_propre</code> sont écrites dans
+MySQL. Les données d'origine restent intactes.</p>
+
+<h2>3.4 Spark SQL (F4)</h2>
+<p>Le script <code>03_spark_sql.py</code> enregistre des vues temporaires, dont une vue lue directement
+par une requête JDBC, et répond aux questions métier en SQL.</p>
+<ul>
+  <li><b>Retards :</b> 2 factures échues et non payées, toutes deux bloquées en validation de niveau 2
+      (16 et 7 jours de retard).</li>
+  <li><b>Goulots :</b> en validation de niveau 1, Kenza Zniber (Production) a 13 factures en attente pour
+      118 615 MAD, avec 8,9 jours d'attente moyenne, contre 1 à 6,5 jours pour les autres chefs de service.</li>
+  <li><b>Fournisseurs :</b> indicateurs par fournisseur (taux de rejet, taux de retard, écart à
+      l'échéance, rang global et rang dans le secteur). 17 fournisseurs dépassent 15 % de rejet ; le plus
+      élevé atteint 41,5 %.</li>
+  <li><b>Synthèse mensuelle 2026 :</b> montants reçus et payés par mois.</li>
+</ul>
+<p>Les résultats sont écrits dans les tables <code>kpi_fournisseur</code>,
+<code>kpi_goulots_validation</code> et <code>kpi_synthese_mensuelle</code>.</p>
+
+<h2>3.5 Structured Streaming (F5)</h2>
+<p>Le script <code>04_streaming_serveur.py</code> rejoue les événements récents sur un socket (port 9999,
+plusieurs clients possibles, vitesse réglable). Le script <code>04_streaming_factures.py</code> les lit par
+micro-lots de 10 secondes et lance trois requêtes :</p>
+<ul>
+  <li><code>compteurs_par_statut</code> : nombre d'événements et montant par statut, mode <code>complete</code> ;</li>
+  <li><code>alertes</code> : factures de plus de 30 000 MAD validées par le directeur financier, payées ou rejetées, mode <code>append</code> ;</li>
+  <li><code>activite_service_mysql</code> : activité par service, écrite dans MySQL avec <code>foreachBatch</code>.</li>
+</ul>
+<p>Chaque requête a son propre répertoire de checkpoint. Lors du test, 400 événements ont été rejoués
+en 6 micro-lots ; les compteurs finaux totalisent bien 400 événements, et les alertes ont signalé par
+exemple la facture 4642 (85 645,24 MAD) à son passage en VALIDEE_N2 puis en PAYEE.</p>
+<pre>|statut    |nb_evenements|montant_ttc|      (état final, mode complete)
+|RECUE     |80           |564541.26  |
+|VERIFIEE  |73           |443389.93  |
+|VALIDEE_N1|62           |359356.44  |
+|VALIDEE_N2|14           |360300.25  |
+|PAYEE     |77           |688938.41  |
+|ARCHIVEE  |78           |714419.69  |
+|REJETEE   |16           |72760.51   |</pre>
+
+<h2>3.6 Analyse du circuit comme graphe (F6)</h2>
+<p>GraphX ne propose pas d'API Python. Le script <code>06_graphe_rdd.py</code> construit donc le graphe
+à partir de deux RDD : les sommets (les acteurs) et les arêtes (une transmission de facture d'un acteur à
+l'acteur suivant). Le graphe obtenu compte <b>17 sommets, 53 arêtes et 18 753 transmissions</b>.</p>
+<ul>
+  <li><b>Degrés :</b> les agents de réception n'ont que des arêtes sortantes, les archivistes que des arêtes
+      entrantes, ce qui correspond au début et à la fin du circuit.</li>
+  <li><b>Triplets :</b> les quatre transmissions les plus lentes aboutissent toutes à Kenza Zniber
+      (8,3 à 9,3 jours).</li>
+  <li><b>Goulots :</b> Kenza Zniber (8,98 j) puis Nadia Bennani, directrice financière (7,55 j).</li>
+  <li><b>PageRank</b> (15 itérations, somme = 1,000) : archivistes et trésoriers en tête, car toutes les
+      factures payées convergent vers eux. La boucle utilise <code>localCheckpoint</code> pour couper le
+      lineage à chaque itération.</li>
+</ul>
+<p>Les résultats sont écrits dans les tables <code>graphe_acteurs</code> et <code>graphe_aretes</code>.</p>
+
+<!-- ============================ 4. VÉRIFICATION ============================ -->
+<h1><span class="num">CHAPITRE 4</span>Vérification des résultats</h1>
+<p>Le rapport initial prévoyait un contrôle simple par fonctionnalité. Tous donnent le résultat attendu.</p>
+<table>
+  <tr><th style="width:6%">ID</th><th style="width:36%">Contrôle prévu</th><th>Résultat obtenu</th><th style="width:11%">Verdict</th></tr>
+  <tr><td>F1</td><td>Même nombre de lignes dans les CSV et dans MySQL</td><td>Identique pour les 5 tables (tableau 4)</td><td><span class="badge ok">Conforme</span></td></tr>
+  <tr><td>F2</td><td>La somme des factures par statut égale le total</td><td>46 + 30 + 36 + 13 + 25 + 4 118 + 732 = 5 000</td><td><span class="badge ok">Conforme</span></td></tr>
+  <tr><td>F3</td><td>Ni montant manquant ni doublon après nettoyage</td><td>54 → 0 montants manquants ; <code>dropDuplicates</code> donne aussi 23 753</td><td><span class="badge ok">Conforme</span></td></tr>
+  <tr><td>F4</td><td>Le chef de service ralenti ressort dans les résultats</td><td>Kenza Zniber : 8,9 j d'attente, premier goulot en SQL et dans le graphe</td><td><span class="badge ok">Conforme</span></td></tr>
+  <tr><td>F5</td><td>Événements traités = événements envoyés</td><td>400 envoyés, 400 comptés dans l'état final</td><td><span class="badge ok">Conforme</span></td></tr>
+  <tr><td>F6</td><td>17 acteurs dans le graphe ; somme des PageRank = 1</td><td>17 sommets ; somme = 1,000</td><td><span class="badge ok">Conforme</span></td></tr>
+</table>
+<div class="caption">Tableau 6 – Contrôles de validation</div>
+<div class="box"><b class="t">Cohérence entre composants.</b> Le même goulot (Kenza Zniber) est détecté
+par trois méthodes indépendantes : la fenêtre <code>lag</code> en DataFrames (8,98 j), la requête SQL
+sur les factures en attente (8,9 j) et le graphe en RDD (8,98 j). Le nombre de factures au-delà de
+10 000 MAD (1 212) est identique en RDD et en Spark SQL.</div>
+
+<!-- ============================ 5. DIFFICULTÉS ============================ -->
+<h1><span class="num">CHAPITRE 5</span>Difficultés rencontrées et solutions</h1>
+<table>
+  <tr><th style="width:30%">Difficulté</th><th style="width:35%">Cause</th><th>Solution retenue</th></tr>
+  <tr><td>Spark ne démarre pas</td><td>Spark 4.2 exige Java 17 ; Java 8 était prioritaire sur le poste</td><td><code>config.py</code> force le JDK 17 avant de créer la session</td></tr>
+  <tr><td>Arrêts aléatoires sous Windows (<code>Python worker exited unexpectedly</code>, <code>Connection reset</code>)</td><td>Instabilité du worker Python au démarrage</td><td>Session en <code>local[1,4]</code> : jusqu'à 4 tentatives par tâche (reprise des tâches vue en cours)</td></tr>
+  <tr><td>Pas de GraphX en Python</td><td>GraphX n'existe qu'en Scala/Java</td><td>Graphe programmé avec deux RDD (sommets, arêtes), comme dans la définition du cours</td></tr>
+  <tr><td>Lineage trop long dans PageRank</td><td>Chaque itération allonge le DAG</td><td><code>localCheckpoint</code> à chaque itération</td></tr>
+  <tr><td>Streaming : une seule réception de données</td><td>Le socket a besoin d'un thread dédié</td><td><code>local[2,4]</code> : un thread reçoit, l'autre calcule</td></tr>
+  <tr><td>Durée du graphe</td><td>Environ 6 minutes sous Windows</td><td>Acceptée pour un prototype ; à signaler pendant la démonstration</td></tr>
+</table>
+<div class="caption">Tableau 7 – Difficultés et solutions</div>
+
+<!-- ============================ 6. ÉCARTS ============================ -->
+<h1 class="suite"><span class="num">CHAPITRE 6</span>Écarts par rapport au plan initial</h1>
+<p>Le périmètre des six fonctionnalités est respecté. Plusieurs traitements ont été ajoutés pour couvrir
+davantage de notions du cours, sans modifier ce périmètre :</p>
+<ul>
+  <li>DataFrames : tableau croisé (<code>pivot</code>), classement (<code>rank</code>) et UDF ;</li>
+  <li>Spark SQL : indicateurs par fournisseur avec rangs, et synthèse mensuelle ;</li>
+  <li>Streaming : troisième requête qui écrit dans MySQL avec <code>foreachBatch</code>, serveur multi-clients ;</li>
+  <li>Graphe : triplets et <code>localCheckpoint</code>.</li>
+</ul>
+<p>Le README et le code numérotent ces traitements de F1 à F12 ; dans ce rapport, la numérotation F1–F6 du
+rapport initial est conservée.</p>
+
+<!-- ============================ 7. RESTANT ============================ -->
+<h1><span class="num">CHAPITRE 7</span>Travail restant et prochaines étapes</h1>
+<table>
+  <tr><th style="width:6%">N°</th><th>Tâche</th><th style="width:24%">Condition / échéance</th><th class="r" style="width:12%">Estimation</th></tr>
+  <tr><td>1</td><td>Obtenir la validation du sujet par l'enseignante</td><td>Prochaine séance</td><td class="r">—</td></tr>
+  <tr><td>2</td><td>Compléter la filière / classe et, le cas échéant, les membres du groupe</td><td>Avant le rendu</td><td class="r">0 h 15</td></tr>
+  <tr><td>3</td><td>Extension MLlib : prédire le retard de paiement à partir des tables nettoyées</td><td>Après le cours MLlib</td><td class="r">à estimer</td></tr>
+  <tr><td>4</td><td>Relire le code et préparer les explications</td><td>Avant la démonstration</td><td class="r">1 h 00</td></tr>
+  <tr><td>5</td><td>Préparer et répéter la démonstration (streaming dans deux terminaux)</td><td>Avant la démonstration</td><td class="r">0 h 45</td></tr>
+  <tr><td>6</td><td>Rédiger le rapport final à partir de ce rapport</td><td>Date de livraison à préciser</td><td class="r">1 h 15</td></tr>
+</table>
+<div class="caption">Tableau 8 – Travail restant (hors MLlib : environ 3 h 15)</div>
+
+<div class="box warn"><b class="t">Points d'attention.</b>
+<ul style="margin-bottom:0">
+  <li>L'exigence GraphX est couverte par un graphe programmé en RDD : ce choix doit être confirmé par l'enseignante.</li>
+  <li>La date de livraison n'est pas encore connue ; l'estimation de l'extension MLlib en dépend.</li>
+  <li>La source socket ne permet pas de reprendre un flux interrompu sans perte : elle suffit pour une démonstration, pas pour une production.</li>
+</ul></div>
+
+<h2>Piste retenue pour MLlib</h2>
+<p>La cible serait binaire : la facture sera-t-elle payée en retard ? Les variables candidates sont déjà
+calculées par les traitements existants : montant, service, fournisseur (taux de rejet et de retard
+passés), passage ou non par le directeur financier et validateur de niveau 1. Une régression logistique,
+construite avec un <code>Pipeline</code> MLlib, servirait de premier modèle.</p>
+
+<!-- ============================ 8. CONCLUSION ============================ -->
+<h1 class="suite"><span class="num">CHAPITRE 8</span>Conclusion</h1>
+<p>Le projet a atteint le périmètre fixé dans le rapport initial. Les six fonctionnalités sont réalisées
+avec les composants Spark prévus, et leurs résultats sont contrôlés. Les anomalies introduites dans les
+données sont retrouvées, et le même goulot de validation est détecté par trois méthodes différentes. Il
+reste à faire valider le sujet, à ajouter l'extension MLlib après le cours et à préparer la démonstration
+et le rapport final.</p>
+
+</body>
+</html>
